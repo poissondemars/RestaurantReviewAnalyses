@@ -46,4 +46,40 @@ POSTGRES_USER=postgres
 POSTGRES_PASSWORD=postgres
 ```
 
-## Phase 2: 
+## Phase 4: Sentiment Analysis
+
+```bash
+python analyze_sentiment.py
+```
+
+Reads all unprocessed reviews from `reviews_raw`, scores each with TextBlob polarity, and writes results to `reviews_clean`.
+
+Sentiment labels:
+- `score > 0.2` → **positive**
+- `-0.2 to 0.2` → **neutral**
+- `score < -0.2` → **negative**
+
+The script is safe to re-run — it only processes reviews not yet in `reviews_clean`.
+
+## Connecting to PostgreSQL
+
+```bash
+psql -h localhost -p 5432 -U postgres -d restaurant_reviews
+```
+
+Or with a connection string:
+
+```bash
+psql postgresql://postgres:postgres@localhost:5432/restaurant_reviews
+```
+
+Using credentials from `.env`:
+
+```bash
+export $(grep -v '^#' .env | xargs) && psql -h $POSTGRES_HOST -U $POSTGRES_USER -d $POSTGRES_DB
+```
+
+Useful psql commands:
+- `\dt` — list tables
+- `\d <table>` — describe a table
+- `\q` — quit
